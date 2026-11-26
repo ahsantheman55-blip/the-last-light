@@ -50,7 +50,7 @@
 <body>
 <header>
   <h1>The Last Light</h1>
-  <p><strong>Nuclear Apocalypse by Ear.</strong> A spoken history of the bomb, and of the books that tried to warn the world, read by Colonel Andrew Fordyce, an old soldier writing in Edinburgh in 1750, with a reader for the books and commentary by Work Mate. 14 chapters, about 130 minutes at normal speed.</p>
+  <p><strong>Nuclear Apocalypse by Ear.</strong> A spoken history of the bomb, and of the books that tried to warn the world, read by Colonel Andrew Fordyce, an old soldier writing in Edinburgh in 1750, with a reader for the books and commentary by Work Mate. A prologue, 12 chapters and an epilogue, about 2 hours 10 minutes at normal speed.</p>
 </header>
 <noscript><p>This app needs JavaScript turned on.</p></noscript>
 <main>
@@ -351,7 +351,7 @@
   }
   function whereText() {
     var ch = BOOK[S.ch], x = currentSection();
-    var t = 'Chapter ' + (S.ch + 1) + ' of ' + BOOK.length + ': ' + ch.title + '. ';
+    var t = ch.title + ', part ' + (S.ch + 1) + ' of ' + BOOK.length + '. ';
     if (x >= 0) t += 'Section ' + (x + 1) + ' of ' + ch.sections.length + ', ' + ROLE_NAME[ch.sections[x].role] + ': ' + sectionName(S.ch, x) + '. ';
     t += 'Sentence ' + (currentSentence() + 1) + ' of ' + S.sentences.length + '.';
     return t;
@@ -658,7 +658,7 @@
       announce('The end of the book. Play will start the last chapter again. Choose a chapter from the list to hear another.');
     } else {
       loadChapter(S.ch + 1, 0); savePosition(); updateUI();
-      announce('End of the chapter. Play will start chapter ' + (S.ch + 1) + '.');
+      announce('End of the chapter. Play will start ' + BOOK[S.ch].title + '.');
     }
   }
 
@@ -674,7 +674,7 @@
     Sound.setActive(true); // after speech has been started
     if (wasPaused) announce('Resumed.');
     else if (wasPlaying) announce('Restarting this sentence.');
-    else announce('Playing chapter ' + (S.ch + 1) + '.');
+    else announce('Playing ' + BOOK[S.ch].title + '.');
   }
   function pause(msg) {
     if (S.mode !== 'playing') return;
@@ -725,12 +725,12 @@
     }
     S.idx = nx < 0 ? 0 : S.secStart[nx];
     S.offset = 0; S.wordAt = 0;
-    afterJump(nx < 0 ? 'Start of chapter ' + (S.ch + 1) + '.' : 'Section ' + (nx + 1) + ': ' + ROLE_NAME[BOOK[S.ch].sections[nx].role] + ', ' + sectionName(S.ch, nx) + '.');
+    afterJump(nx < 0 ? 'Start of ' + BOOK[S.ch].title + '.' : 'Section ' + (nx + 1) + ': ' + ROLE_NAME[BOOK[S.ch].sections[nx].role] + ', ' + sectionName(S.ch, nx) + '.');
   }
   function jumpChapter(delta) {
     var n = S.ch + delta;
-    if (n < 0) { announce('This is the first chapter.'); return; }
-    if (n >= BOOK.length) { announce('This is the last chapter.'); return; }
+    if (n < 0) { announce('This is the Prologue, the first part.'); return; }
+    if (n >= BOOK.length) { announce('This is the Epilogue, the last part.'); return; }
     goChapter(n);
   }
   function goChapter(n) {
@@ -741,7 +741,7 @@
     S.retries = 0; S.interrupts = 0;
     savePosition(); updateUI();
     if (wasPlaying) speakCurrent();
-    announce('Chapter ' + (n + 1) + ': ' + BOOK[n].title + '.');
+    announce(BOOK[n].title + '.');
   }
   function playChapter(n) {
     hardCancel();
@@ -1100,7 +1100,7 @@
     if (!(window.AudioContext || window.webkitAudioContext)) el.soundNote.textContent = 'Ambient sounds are not available in this browser. The narration is not affected.';
     if (!HAS_SPEECH) { el.play.disabled = true; announce('Sorry, this browser cannot speak. Try Safari or Chrome.'); return; }
     watchVoices();
-    if (S.ch > 0 || S.idx > 0) announce('Ready. Play will carry on from chapter ' + (S.ch + 1) + ', ' + BOOK[S.ch].title + '.');
+    if (S.ch > 0 || S.idx > 0) announce('Ready. Play will carry on from ' + BOOK[S.ch].title + '.');
     else announce('Ready. Tap Play to begin the book.');
   }
 
